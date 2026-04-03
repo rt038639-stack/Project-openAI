@@ -9,14 +9,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// ✅ Product list
+
 const products = [
   { id: 1, name: "iPhone 13", price: 799 },
   { id: 2, name: "Samsung Galaxy S21", price: 499 },
   { id: 3, name: "OnePlus Nord", price: 399 },
 ];
 
-// ✅ API route
+
 app.post("/recommend", async (req, res) => {
   console.log("Request received:", req.body);
 
@@ -58,7 +58,7 @@ app.post("/recommend", async (req, res) => {
     } catch {
       console.log("Bad AI format:", text);
 
-      // 🔥 fallback logic (if AI fails)
+     
       if (query.toLowerCase().includes("under $500")) {
         return res.json(products.filter((p) => p.price <= 500));
       }
@@ -74,7 +74,7 @@ app.post("/recommend", async (req, res) => {
   } catch (err) {
     console.log("ERROR:", err.message);
 
-    // 🔥 fallback if API fails (429, no credits, etc.)
+   
     if (query.toLowerCase().includes("under $500")) {
       return res.json(products.filter((p) => p.price <= 500));
     }
@@ -83,7 +83,7 @@ app.post("/recommend", async (req, res) => {
   }
 });
 
-// ✅ Start server
+
 app.listen(process.env.PORT, () => {
   console.log(`Server running on port ${process.env.PORT}`);
 });
